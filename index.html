@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Camera · Storage · Detect</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;700;800&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <div class="logo">CAM<span>·</span>DETECT</div>
+    <div class="tag">Vision AI System</div>
+  </header>
+
+  <div class="progress-bar" id="progress-bar">
+    <div class="progress-fill" id="progress-fill"></div>
+  </div>
+
+  <div class="main">
+
+    <!-- LEFT: CAMERA -->
+    <div class="camera-panel">
+      <div class="panel-header">
+        <span class="panel-title">Live Camera</span>
+        <div class="status-dot" id="cam-dot"></div>
+      </div>
+      <div class="camera-view">
+        <div class="camera-placeholder" id="cam-placeholder">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+            <circle cx="12" cy="13" r="4"/>
+          </svg>
+          <p>カメラ起動待機中</p>
+        </div>
+        <video id="video" autoplay playsinline muted></video>
+        <canvas id="canvas"></canvas>
+      </div>
+      <div class="camera-controls">
+        <button class="btn btn-primary" id="btn-start" onclick="startCamera()">▶ カメラ起動</button>
+        <button class="btn btn-secondary" id="btn-capture" onclick="captureAndUpload()" disabled>📷 撮影 &amp; アップロード</button>
+      </div>
+    </div>
+
+    <!-- RIGHT: RESULT -->
+    <div class="result-panel">
+      <div class="panel-header">
+        <span class="panel-title">Detection Result</span>
+        <div class="status-dot" id="res-dot"></div>
+      </div>
+      <div class="uploaded-img-wrap">
+        <div class="img-placeholder" id="img-placeholder">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+            <rect x="3" y="3" width="18" height="18" rx="2"/>
+            <circle cx="8.5" cy="8.5" r="1.5"/>
+            <polyline points="21 15 16 10 5 21"/>
+          </svg>
+          <p>撮影後に解析結果を表示</p>
+        </div>
+        <img id="uploaded-img" alt="Uploaded" />
+        <canvas id="overlay-canvas"></canvas>
+        <div class="person-badge" id="person-badge">
+          <div id="person-count">0</div>
+          <div class="badge-label">人物<br>検出</div>
+        </div>
+      </div>
+      <div class="log-area">
+        <label>解析ログ / Detection Log</label>
+        <textarea id="log" readonly placeholder="ログがここに表示されます..."></textarea>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    <span>GCS UPLOAD</span>
+    <span>VISION API · PERSON DETECTION</span>
+    <span id="footer-status">待機中</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
